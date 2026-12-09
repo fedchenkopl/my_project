@@ -15,15 +15,9 @@ const port = process.env.PORT || 3001;
 app.use(express.json({ limit: '15mb' }));
 app.use(cookies());
 
-const defaultOrigins = ['http://localhost:5173', 'http://127.0.0.1:5173', 'capacitor://localhost', 'http://localhost', 'https://localhost'];
-const allowedOrigins = process.env.CORS_ORIGINS
-    ? process.env.CORS_ORIGINS.split(',').map((origin) => origin.trim()).filter(Boolean)
-    : defaultOrigins;
+// РАЗРЕШАЕМ ЗАПРОСЫ ОТОВСЮДУ (идеально для Electron, Vite и Android)
 app.use(cors({
-    origin(origin, callback) {
-        if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
-        return callback(new Error('Origin is not allowed by CORS'));
-    },
+    origin: true, 
     credentials: true
 }));
 
@@ -35,10 +29,12 @@ app.use('/auth', authRouter);
 app.use('/user', userRouter);
 app.use('/service', serviceRouter);
 app.use('/usersservice', usersServiceRouter);
+
 app.get(/^\/(?!auth(?:\/|$)|user(?:\/|$)|service(?:\/|$)|usersservice(?:\/|$)).*/, (req, res, next) => {
     if (hasFrontendBuild) return res.sendFile(path.join(frontendDist, 'index.html'));
     return next();
 });
+
 app.get('/', (req, res) => res.json({ message: 'API сервера работает. Соберите frontend, чтобы открыть интерфейс.' }));
 
 (async () => {
@@ -46,56 +42,55 @@ app.get('/', (req, res) => res.json({ message: 'API сервера работа�
         await initDb();
         const db = getDb();
         
-const testUsers = [
-    {
-        login: 'admin',
-        password: 'admin',
-        name: 'Админ',
-        surname: 'Админов',
-        roomNumber: 1,
-        contact: 'admin@example.local',
-        role: 'admin'
-    },
-    {
-        login: 'worker',
-        password: 'worker',
-        name: 'Пётр',
-        surname: 'Сотрудников',
-        roomNumber: 0,
-        contact: 'worker@example.local',
-        role: 'worker'
-    },
-    {
-        login: 'user',
-        password: 'user',
-        name: 'Иван',
-        surname: 'Иванов',
-        roomNumber: 101,
-        contact: 'user@example.local',
-        role: 'user'
-    }
-];
+        const testUsers = [
+            {
+                login: 'admin',
+                password: 'admin',
+                name: 'Админ',
+                surname: 'Админов',
+                roomNumber: 1,
+                contact: 'admin@example.local',
+                role: 'admin'
+            },
+            {
+                login: 'worker',
+                password: 'worker',
+                name: 'Пётр',
+                surname: 'Сотрудников',
+                roomNumber: 0,
+                contact: 'worker@example.local',
+                role: 'worker'
+            },
+            {
+                login: 'user',
+                password: 'user',
+                name: 'Иван',
+                surname: 'Иванов',
+                roomNumber: 101,
+                contact: 'user@example.local',
+                role: 'user'
+            }
+        ];
 
-// Создаём тестовых пользователей, если их ещё нет
-for (const user of testUsers) {
-    const existingUser = await getUserByLogin(user.login);
+        // Создаём тестовых пользователей, если их ещё нет
+        for (const user of testUsers) {
+            const existingUser = await getUserByLogin(user.login);
 
-    if (!existingUser) {
-        await addUser(
-            user.login,
-            user.password,
-            user.name,
-            user.surname,
-            user.roomNumber,
-            user.contact,
-            user.role
-        );
-
-        console.log(`Создан пользователь: ${user.login}`);
-    } else {
-        console.log(`Пользователь ${user.login} уже существует`);
-    }
-}
+            if (!existingUser) {
+                await addUser(
+                    user.login,
+                    user.password,
+                    user.name,
+                    user.surname,
+                    user.roomNumber,
+                    user.contact,
+                    user.role
+                );
+                console.log(`Создан пользователь: ${user.login}`);
+            } else {
+                console.log(`Пользователь ${user.login} уже существует`);
+            }
+        }
 
         const servicesCount = await db.get('SELECT COUNT(*) AS count FROM services');
         if (servicesCount.count === 0) {
