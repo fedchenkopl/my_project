@@ -1,0 +1,25 @@
+{
+  "name": "hotel-app",
+  "version": "1.0.0",
+  "description": "Hotel Services App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.hotel.app",
+    "win": {
+      "target": "nsis"
+    },
+    "files": [
+      "main.js",
+      "server/**/*",
+      "frontend/dist/**/*"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^30.5.1",
+    "electron-builder": "^24.13.3"
+  }
+}

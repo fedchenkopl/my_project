@@ -1,0 +1,28 @@
+ .services-layout { max-width: 1200px; margin: 0 auto; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+.service-card { overflow: hidden; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--border); border-radius: 13px; transition: border-color .15s; }
+.service-card:hover { border-color: #b7cfba; }
+.service-image { width: 100%; height: 190px; object-fit: cover; display: block; }
+.service-placeholder { width: 100%; height: 190px; display: grid; place-items: center; color: rgba(255,255,255,.95); background: linear-gradient(135deg, #2f7d46 0%, #72a982 100%); font-size: 58px; font-weight: 600; }
+.service-content { display: flex; flex: 1; flex-direction: column; padding: 18px; }
+.service-title { margin: 0 0 12px; color: #243a29; font-size: 17px; line-height: 1.4; font-weight: 650; text-transform: none; }
+.service-features { display: flex; gap: 14px; margin-bottom: 18px; color: var(--muted); font-size: 13px; }
+.service-btn { width: 100%; margin-top: auto; padding: 11px 16px; border: 0; border-radius: 8px; color: white; background: var(--green); font-size: 14px; font-weight: 600; }
+.service-btn:hover { background: var(--green-dark); }
+.delete-btn { margin-top: 8px; }
+.top-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 22px; }
+.top-bar button { font-size: 14px; }
+.auth-container { font-family: inherit; }
+.auth-card { max-width: 440px; }
+.auth-title { font-weight: 650; }
+.auth-links a { color: var(--green); text-decoration: none; font-weight: 600; }
+.back-home:hover { color: var(--green-dark); }
+@media (max-width: 640px) { .top-bar { flex-wrap: wrap; } .service-image, .service-placeholder { height: 170px; } }
+
+.profile-shortcut { display: flex; align-items: center; gap: 10px; margin-right: auto; cursor: pointer; color: #263d2b; font-weight: 600; }
+.profile-avatar { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: var(--green); font-size: 13px; font-weight: 700; }
+.services-filters { display: flex; gap: 12px; flex-wrap: wrap; padding: 16px; }
+.service-actions { margin-top: auto; }
+.service-price { margin-bottom: 14px; color: var(--green-dark); font-size: 19px; font-weight: 650; }
+.service-book-button { width: 100%; }
+@media (max-width: 640px) { .services-filters { padding: 12px; } }
